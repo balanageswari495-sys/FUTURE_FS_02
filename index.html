@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LeadSphere CRM</title>
+
+<link rel="stylesheet" href="task2.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+
+<i class="fa-solid fa-chart-line"></i>
+
+<h2>LeadSphere</h2>
+
+</div>
+
+<ul>
+
+<li class="active">
+<i class="fa-solid fa-house"></i>
+Dashboard
+</li>
+
+<li>
+<i class="fa-solid fa-users"></i>
+Leads
+</li>
+
+<li>
+<i class="fa-solid fa-phone"></i>
+Contacts
+</li>
+
+<li>
+<i class="fa-solid fa-chart-pie"></i>
+Analytics
+</li>
+
+<li>
+<i class="fa-solid fa-gear"></i>
+Settings
+</li>
+
+</ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main-content">
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+<div class="search-box">
+
+<i class="fa-solid fa-search"></i>
+
+<input
+type="text"
+placeholder="Search Leads..."
+id="searchInput">
+
+</div>
+
+<div class="admin-box">
+
+<img
+src="https://i.pravatar.cc/50"
+alt="admin">
+
+<span>Admin</span>
+
+</div>
+
+</div>
+
+<!-- TITLE -->
+
+<div class="page-header">
+
+<h1>
+Lead Management Dashboard
+</h1>
+
+<button id="addLeadBtn">
+
+<i class="fa-solid fa-plus"></i>
+
+Add Lead
+
+</button>
+
+</div>
+
+<!-- STATS -->
+
+<div class="stats-grid">
+
+<div class="stat-card">
+
+<div class="icon purple">
+
+<i class="fa-solid fa-users"></i>
+
+</div>
+
+<div>
+
+<h3 id="totalLeads">
+245
+</h3>
+
+<p>Total Leads</p>
+
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<div class="icon blue">
+
+<i class="fa-solid fa-user-plus"></i>
+
+</div>
+
+<div>
+
+<h3 id="newLeads">
+58
+</h3>
+
+<p>New Leads</p>
+
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<div class="icon orange">
+
+<i class="fa-solid fa-phone"></i>
+
+</div>
+
+<div>
+
+<h3 id="contacted">
+120
+</h3>
+
+<p>Contacted</p>
+
+</div>
+
+</div>
+
+<div class="stat-card">
+
+<div class="icon green">
+
+<i class="fa-solid fa-circle-check"></i>
+
+</div>
+
+<div>
+
+<h3 id="converted">
+67
+</h3>
+
+<p>Converted</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FILTERS -->
+
+<div class="filters">
+
+<select id="statusFilter">
+
+<option value="all">
+All Status
+</option>
+
+<option value="new">
+New
+</option>
+
+<option value="contacted">
+Contacted
+</option>
+
+<option value="converted">
+Converted
+</option>
+
+</select>
+
+<select id="sourceFilter">
+
+<option value="all">
+All Sources
+</option>
+
+<option value="Website">
+Website
+</option>
+
+<option value="Instagram">
+Instagram
+</option>
+
+<option value="Facebook">
+Facebook
+</option>
+
+<option value="Referral">
+Referral
+</option>
+
+</select>
+
+</div>
+
+<!-- CONTENT AREA -->
+
+<div class="content-grid">
+
+<!-- TABLE -->
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Name</th>
+
+<th>Company</th>
+
+<th>Source</th>
+
+<th>Status</th>
+
+<th>Date</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="leadTable">
+
+<tr>
+
+<td>Rahul Sharma</td>
+
+<td>TechNova</td>
+
+<td>Website</td>
+
+<td>
+<span class="status new">
+New
+</span>
+</td>
+
+<td>17 Jun 2026</td>
+
+<td>
+
+<button class="view-btn">
+
+View
+
+</button>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Priya Patel</td>
+
+<td>Creative Hub</td>
+
+<td>Instagram</td>
+
+<td>
+<span class="status contacted">
+Contacted
+</span>
+</td>
+
+<td>16 Jun 2026</td>
+
+<td>
+
+<button class="view-btn">
+
+View
+
+</button>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Arjun Kumar</td>
+
+<td>Digital Edge</td>
+
+<td>Referral</td>
+
+<td>
+<span class="status converted">
+Converted
+</span>
+</td>
+
+<td>15 Jun 2026</td>
+
+<td>
+
+<button class="view-btn">
+
+View
+
+</button>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Sneha Reddy</td>
+
+<td>Smart Solutions</td>
+
+<td>Facebook</td>
+
+<td>
+<span class="status new">
+New
+</span>
+</td>
+
+<td>14 Jun 2026</td>
+
+<td>
+
+<button class="view-btn">
+
+View
+
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- DETAILS PANEL -->
+
+<div class="details-panel">
+
+<h2>
+Lead Details
+</h2>
+
+<div class="lead-profile">
+
+<img
+src="https://i.pravatar.cc/100?img=12">
+
+<h3>
+Rahul Sharma
+</h3>
+
+<p>
+TechNova Pvt Ltd
+</p>
+
+</div>
+
+<div class="detail-item">
+
+<strong>Email</strong>
+
+<p>
+rahul@email.com
+</p>
+
+</div>
+
+<div class="detail-item">
+
+<strong>Phone</strong>
+
+<p>
++91 9876543210
+</p>
+
+</div>
+
+<div class="detail-item">
+
+<strong>Status</strong>
+
+<p>
+New Lead
+</p>
+
+</div>
+
+<div class="action-buttons">
+
+<button class="contact-btn">
+
+Contact
+
+</button>
+
+<button class="convert-btn">
+
+Convert
+
+</button>
+
+</div>
+
+<h3 class="activity-title">
+
+Recent Activity
+
+</h3>
+
+<div class="activity-list">
+
+<div class="activity">
+
+Lead Created
+
+<span>
+2 hrs ago
+</span>
+
+</div>
+
+<div class="activity">
+
+Email Sent
+
+<span>
+1 hr ago
+</span>
+
+</div>
+
+<div class="activity">
+
+Call Scheduled
+
+<span>
+30 mins ago
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ADD LEAD MODAL -->
+
+<div class="modal" id="leadModal">
+
+<div class="modal-content">
+
+<h2>
+Add New Lead
+</h2>
+
+<form id="leadForm">
+
+<input
+type="text"
+placeholder="Lead Name"
+required>
+
+<input
+type="text"
+placeholder="Company Name"
+required>
+
+<input
+type="email"
+placeholder="Email"
+required>
+
+<input
+type="tel"
+placeholder="Phone Number"
+required>
+
+<select>
+
+<option>
+Website
+</option>
+
+<option>
+Instagram
+</option>
+
+<option>
+Facebook
+</option>
+
+<option>
+Referral
+</option>
+
+</select>
+
+<button type="submit">
+
+Save Lead
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script src="task2.js"></script>
+
+</body>
+</html>
